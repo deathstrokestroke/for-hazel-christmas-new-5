@@ -1,0 +1,42 @@
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; text-transform:uppercase;}
+body {overflow:hidden; background:#001f3f;}
+
+/* Music button */
+#playMusic {
+  position: absolute; top:10px; left:10px; z-index:1000;
+  padding:10px 20px; font-size:1em; border:none; border-radius:10px;
+  background:gold; color:#000; cursor:pointer;
+}
+
+/* --- Slides --- */
+.slide {
+  position:absolute; top:0; left:0; width:100vw; height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; opacity:0; pointer-events:none; transition:opacity 2s ease;
+}
+.slide.active {opacity:1; pointer-events:auto;}
+
+/* --- Slide 1 --- */
+.slide1 {background-size:cover; background-position:center;}
+.slide1 h1 {font-family:'Playfair Display', serif; font-weight:700; font-size:2.5em; color:white; text-shadow:2px 2px 6px #000; z-index:2; margin-bottom:20px;}
+
+/* --- Slide 2 --- */
+.slide2 {display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; padding:20px; letter-spacing:normal;}
+.snow span {position:absolute; top:-10px; width:6px; height:6px; background:white; border-radius:50%; opacity:0.8; animation:fall linear infinite;}
+@keyframes fall {to{transform:translateY(110vh);}}
+.hearts span {position:absolute; bottom:-20px; font-size:20px; animation:floatUp 6s linear infinite;}
+@keyframes floatUp {to{transform:translateY(-120vh); opacity:0;}}
+.message-box {max-width:700px; font-size:1.8em; line-height:1.6em; text-align:center; z-index:2;}
+
+/* --- Slide 3 --- */
+.slide3 {background:#ffe6cc; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#333;}
+.slide3 .card {background:#ffffff; padding:40px; border-radius:20px; text-align:center; max-width:600px; box-shadow:0 10px 30px rgba(0,0,0,0.3); font-size:1.7em; font-weight:700; line-height:1.8em;}
+.slide3 .card h2 {font-size:2em; font-weight:800; margin-bottom:20px;}
+
+/* --- Slide 4 --- */
+.slide4 {flex-direction:column; align-items:center; justify-content:center; text-align:center; color:white;}
+.slide4 .final-message {font-family:'Playfair Display', serif; font-weight:700; font-size:2em; line-height:1.9em; max-width:700px;}
+
+/* --- Text fade-in --- */
+.slide h1,.slide h2,.slide p,.slide .message-box,.slide .card,.slide .final-message {opacity:0; animation:fadeText 2.5s ease forwards;}
+@keyframes fadeText {from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
